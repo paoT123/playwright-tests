@@ -6,3 +6,9 @@ blob-report/
 .claude/settings.local.json
 .DS_Store
 .auth/
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
