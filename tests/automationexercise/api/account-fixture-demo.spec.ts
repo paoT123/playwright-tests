@@ -10,9 +10,13 @@ test('a freshly registered account can be looked up by email', async ({
   const response = await request.get('/api/getUserDetailByEmail', {
     params: { email: registeredUser.email },
   });
+  expect(response.status()).toBe(200);
+
   const body = await response.json();
 
   expect(body.responseCode).toBe(200);
+  expect(typeof body.user.email).toBe('string');
+  expect(typeof body.user.name).toBe('string');
   expect(body.user.email).toBe(registeredUser.email);
   expect(body.user.name).toBe(registeredUser.name);
 });

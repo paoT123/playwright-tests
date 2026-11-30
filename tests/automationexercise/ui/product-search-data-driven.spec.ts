@@ -15,5 +15,8 @@ for (const { term, expectMinResults } of searchTerms) {
 
     const names = await productsPage.resultNames();
     expect(names.length).toBeGreaterThanOrEqual(expectMinResults);
+    for (const name of names) {
+      expect(name.trim()).not.toBe('');
+    }
   });
 }

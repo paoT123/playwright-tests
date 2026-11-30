@@ -30,6 +30,8 @@ export class ProductsPage {
   }
 
   async resultNames(): Promise<string[]> {
-    return this.results.allTextContents();
+    const names = this.results.locator(':scope > p');
+    await expect(names.first()).toBeVisible();
+    return names.allTextContents();
   }
 }

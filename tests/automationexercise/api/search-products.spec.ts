@@ -13,8 +13,9 @@ test('POST /api/searchProduct returns matching products', async ({ request }) =>
   expect(body.products.length).toBeGreaterThan(0);
 
   for (const product of body.products) {
-    expect(product).toHaveProperty('id');
-    expect(product).toHaveProperty('name');
+    expect(typeof product.id).toBe('number');
+    expect(typeof product.name).toBe('string');
+    expect(product.name.trim()).not.toBe('');
   }
 });
 
@@ -27,4 +28,10 @@ test('GET /api/productsList returns the full product list', async ({ request }) 
   expect(body.responseCode).toBe(200);
   expect(Array.isArray(body.products)).toBe(true);
   expect(body.products.length).toBeGreaterThan(0);
+
+  for (const product of body.products) {
+    expect(typeof product.id).toBe('number');
+    expect(typeof product.name).toBe('string');
+    expect(product.name.trim()).not.toBe('');
+  }
 });
