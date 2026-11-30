@@ -17,6 +17,9 @@ test('POST /api/searchProduct returns matching products', async ({ request }) =>
     expect(typeof product.name).toBe('string');
     expect(product.name.trim()).not.toBe('');
   }
+
+  const productIds = body.products.map((product) => product.id);
+  expect(new Set(productIds).size).toBe(productIds.length);
 });
 
 test('GET /api/productsList returns the full product list', async ({ request }) => {
