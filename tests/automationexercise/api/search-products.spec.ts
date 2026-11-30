@@ -1,5 +1,10 @@
 import { test, expect } from '@playwright/test';
 
+type ProductListResponse = {
+  responseCode: number;
+  products: { id: number; name: string }[];
+};
+
 test('POST /api/searchProduct returns matching products', async ({ request }) => {
   const response = await request.post('/api/searchProduct', {
     form: { search_product: 'Dress' },
@@ -7,7 +12,7 @@ test('POST /api/searchProduct returns matching products', async ({ request }) =>
 
   expect(response.status()).toBe(200);
 
-  const body = await response.json();
+  const body: ProductListResponse = await response.json();
   expect(body.responseCode).toBe(200);
   expect(Array.isArray(body.products)).toBe(true);
   expect(body.products.length).toBeGreaterThan(0);
@@ -27,7 +32,7 @@ test('GET /api/productsList returns the full product list', async ({ request }) 
 
   expect(response.status()).toBe(200);
 
-  const body = await response.json();
+  const body: ProductListResponse = await response.json();
   expect(body.responseCode).toBe(200);
   expect(Array.isArray(body.products)).toBe(true);
   expect(body.products.length).toBeGreaterThan(0);

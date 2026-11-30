@@ -15,6 +15,7 @@ for (const { term, expectMinResults } of searchTerms) {
 
     const names = await productsPage.resultNames();
     expect(names.length).toBeGreaterThanOrEqual(expectMinResults);
+    expect(names.some((name) => name.toLowerCase().includes(term.toLowerCase()))).toBe(true);
     for (const name of names) {
       expect(name.trim()).not.toBe('');
     }
